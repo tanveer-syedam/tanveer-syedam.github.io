@@ -19,13 +19,17 @@ async function loadPublications() {
     //         </li>
     //     `;
     // }
+
     function renderPublication(pub) {
         const query = encodeURIComponent(pub.title);
         const scholarUrl = `https://scholar.google.com/scholar?q=${query}`;
 
+        // Prefer a local PDF if one is specified; otherwise use Google Scholar
+        const publicationUrl = pub.pdf || scholarUrl;
+
         return `
             <li>
-                <a href="${scholarUrl}" target="_blank">
+                <a href="${publicationUrl}" target="_blank" rel="noopener noreferrer">
                     ${pub.title}
                 </a><br>
 
@@ -35,6 +39,24 @@ async function loadPublications() {
             </li>
         `;
     }
+
+
+    // function renderPublication(pub) {
+    //     const query = encodeURIComponent(pub.title);
+    //     const scholarUrl = `https://scholar.google.com/scholar?q=${query}`;
+
+    //     return `
+    //         <li>
+    //             <a href="${scholarUrl}" target="_blank">
+    //                 ${pub.title}
+    //             </a><br>
+
+    //             ${Array.isArray(pub.authors) ? pub.authors.join(", ") : pub.authors}<br>
+
+    //             <em>${pub.venue}</em>, ${pub.year}
+    //         </li>
+    //     `;
+    // }
     // function renderPublication(pub) {
     //     return `
     //         <li>
